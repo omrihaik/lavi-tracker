@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { lastFeed, sleepState } from './derive.ts'
+import { AddSheet } from './AddSheet.tsx'
 import { EditSheet } from './EditSheet.tsx'
 import { History } from './History.tsx'
 import { Icon } from './Icon.tsx'
@@ -18,6 +19,7 @@ type Open =
   | { kind: 'activity' }
   | { kind: 'wake'; since: number }
   | { kind: 'edit'; event: LogEvent }
+  | { kind: 'add' }
 
 const LONG_SLEEP = 6 * HOUR // FR-2: after 6 hours, ask for the actual wake-up time
 
@@ -140,7 +142,7 @@ function App() {
           </section>
         </>
       )}
-      {tab === 'history' && <History events={events} onEdit={(event) => setOpen({ kind: 'edit', event })} />}
+      {tab === 'history' && <History events={events} onEdit={(event) => setOpen({ kind: 'edit', event })} onAdd={() => setOpen({ kind: 'add' })} />}
       {tab === 'insights' && <Insights events={events} now={now} />}
 
       <nav className="tabs">
@@ -210,6 +212,7 @@ function App() {
       {open?.kind === 'wake' && <WakeSheet since={open.since} onSave={log} onClose={() => setOpen(null)} />}
 
       {open?.kind === 'edit' && <EditSheet event={open.event} onClose={() => setOpen(null)} />}
+      {open?.kind === 'add' && <AddSheet onClose={() => setOpen(null)} />}
 
       {/* FR-7: undo */}
       {toast && (

@@ -278,6 +278,17 @@ button:disabled {
   margin: 0;
 }
 
+/* History: add an event that wasn't logged */
+.add-missed {
+  width: 100%;
+  min-height: 48px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
 /* Tabs */
 .tabs {
   display: grid;

@@ -8,7 +8,7 @@ const inRange = (s: string, max: number) => /^\d{1,2}$/.test(s) && Number(s) <= 
 export function TimePicker({ value, onChange }: { value: string; onChange: (next: string) => void }) {
   const [start] = useState(() => value.split(':'))
   const [hour, setHour] = useState(start[0])
-  const [minute, setMinute] = useState(start[1])
+  const [minute, setMinute] = useState(start[1] ?? '') // an empty value has no minutes part
   const minuteRef = useRef<HTMLInputElement>(null)
 
   const update = (h: string, m: string) => {

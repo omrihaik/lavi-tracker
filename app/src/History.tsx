@@ -9,7 +9,7 @@ import type { LogEvent } from './types.ts'
 const formatDay = (ts: number) =>
   new Date(ts).toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'numeric' })
 
-export function History({ events, onEdit }: { events: LogEvent[]; onEdit: (e: LogEvent) => void }) {
+export function History({ events, onEdit, onAdd }: { events: LogEvent[]; onEdit: (e: LogEvent) => void; onAdd: () => void }) {
   const days = useMemo(() => {
     const sleep = sleepByDay(sleeps(events))
     const byDay = new Map<number, LogEvent[]>()
@@ -26,10 +26,12 @@ export function History({ events, onEdit }: { events: LogEvent[]; onEdit: (e: Lo
     }))
   }, [events])
 
-  if (days.length === 0) return <p className="empty">עוד אין אירועים</p>
-
   return (
     <section className="scroll">
+      <button className="add-missed" onClick={onAdd}>
+        + הוספת אירוע ששכחנו (עד 48 שעות אחורה)
+      </button>
+      {days.length === 0 && <p className="empty">עוד אין אירועים</p>}
       {days.map(({ day, list, sleep, feeds }) => (
         <div className="history-day" key={day}>
           <h2>{formatDay(day)}</h2>

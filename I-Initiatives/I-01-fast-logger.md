@@ -16,6 +16,7 @@
 - Put-down: crying yes / no
 - Activity: tummy time / trampoline / skin to skin / talking
 - Edit time or delete an event after the fact
+- Add a missed event from the History tab: any moment in the last 48 hours (today, yesterday, or the day before) (added 2026-11-30)
 - Records who logged each event and which fields were filled (needed to measure HYP-01–03)
 - Hebrew, right-to-left, dark mode, one-handed
 
@@ -49,4 +50,4 @@ No
 - Which ml presets match Lavie's real amounts today? (Excel shows 120 most often — he is ~4 months old now, amounts may have grown.)
 
 ## Last Updated
-2026-11-02
+2026-11-30
