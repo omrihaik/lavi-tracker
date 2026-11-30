@@ -325,6 +325,15 @@ button:disabled {
   gap: 16px;
 }
 
+/* Days and cards keep their full height; only the whole tab scrolls, not each day on its own */
+.scroll > * {
+  flex-shrink: 0;
+}
+
+.history-day .rows {
+  overflow-y: visible;
+}
+
 .history-day h2,
 .card h2 {
   margin: 0;
